@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astra IA</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0b14"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b0b14;--side:#10101c;--card:#171726;--tx:#eceaf7;--mut:#8f8da8;--ac:#8b5cf6;--ac2:#22d3ee;--bd:#26263a;--me:#1e1e33;--g:linear-gradient(135deg,#8b5cf6,#22d3ee);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f5ff;--side:#fff;--card:#fff;--tx:#17162a;--mut:#6b6a85;--bd:#e4e2f5;--me:#ecebfb;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f5ff;--side:#fff;--card:#fff;--tx:#17162a;--mut:#6b6a85;--bd:#e4e2f5;--me:#ecebfb;color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(900px 500px at 70% -10%,rgba(139,92,246,.18),transparent),var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+aside{width:270px;background:var(--side);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:14px;gap:6px;flex-shrink:0;transition:transform .2s}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin:2px 4px 12px}
+.logo i{width:30px;height:30px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.nb{background:var(--g);color:#fff;border:0;border-radius:12px;padding:11px;font-weight:600}
+.sec{font-size:11px;color:var(--mut);margin:14px 6px 2px;text-transform:uppercase;letter-spacing:.08em}
+.it{background:none;border:0;text-align:left;padding:8px 10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.it:hover{background:var(--me)}.it.on{background:var(--me);box-shadow:inset 2px 0 var(--ac);font-weight:600}
+.hist{overflow:auto;flex:1;display:flex;flex-direction:column;gap:2px}
+.me{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;cursor:pointer;text-align:left;width:100%}
+.av{width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff;font-weight:700;flex-shrink:0}
+.me small{display:block;color:var(--mut);font-size:12px}
+.bd{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:var(--g);color:#fff;margin-left:4px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--bd);backdrop-filter:blur(8px)}
+header b{flex:1}
+.mb{display:none}
+.sm{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 12px}
+.sm.pr{background:var(--g);border:0;color:#fff;font-weight:600}
+#log{flex:1;overflow:auto;padding:22px 16px}
+.w{max-width:740px;margin:0 auto}
+.m{margin:0 0 16px;padding:11px 15px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.u{background:var(--g);color:#fff;margin-left:15%}
+.a{background:var(--card);border:1px solid var(--bd)}
+.hero{text-align:center;margin-top:9vh}
+.hero h2{font-size:34px;margin:0 0 6px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chips button{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:8px 14px}
+.chips button:hover{border-color:var(--ac)}
+.bar{padding:12px 16px 16px}
+.bx{max-width:740px;margin:0 auto;display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:8px;box-shadow:0 8px 30px rgba(139,92,246,.12)}
+textarea{flex:1;border:0;outline:0;resize:none;background:none;color:inherit;font:inherit;max-height:160px;padding:6px}
+#send{background:var(--g);color:#fff;border:0;border-radius:12px;width:40px;height:40px;font-size:18px}
+#send:disabled{opacity:.5}
+.ft{text-align:center;color:var(--mut);font-size:12px;margin-top:6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px;overflow:auto}
+.ov.on{display:flex}
+.md{background:var(--side);border:1px solid var(--bd);border-radius:20px;padding:24px;width:100%;max-width:400px;max-height:100%;overflow:auto}
+.md.wide{max-width:780px}
+.md h3{margin:0 0 4px;font-size:22px}
+.md p{color:var(--mut);margin:0 0 14px}
+.md input{width:100%;box-sizing:border-box;margin-bottom:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+.md .go{width:100%;background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:600}
+.err{color:#f87171;font-size:14px;min-height:20px}
+.lk{background:none;border:0;color:var(--ac2);margin-top:10px;width:100%}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.pl{border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pl.hot{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.pl h4{margin:0}.pl .pc{font-size:30px;font-weight:800}.pl .pc small{font-size:14px;color:var(--mut);font-weight:400}
+.pl ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px;flex:1}
+.pl button{border-radius:10px;border:1px solid var(--bd);background:none;padding:9px;font-weight:600}
+.pl.hot button{background:var(--g);color:#fff;border:0}
+.tr{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}.tr span{flex:1}.tr.dn span{text-decoration:line-through;color:var(--mut)}.tr button{background:none;border:0;color:var(--mut)}#tkl{max-height:240px;overflow:auto;margin:8px 0}
+.cp{display:block;font-size:12px;background:none;border:1px solid var(--bd);border-radius:8px;padding:2px 10px;margin-top:8px;color:var(--mut)}
+.rw{display:flex;gap:2px}.rw .it{flex:1;min-width:0}.rw .dl{flex:none;width:auto;color:var(--mut)}
+.mc{background:none;border:0;font-size:18px;width:40px;height:40px;border-radius:12px}.mc.on{background:#ef4444}
+.md textarea{width:100%;box-sizing:border-box;min-height:100px;border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:10px;margin-bottom:10px}
+@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;z-index:10;transform:translateX(-100%);padding-top:calc(14px + env(safe-area-inset-top,0px))}aside.open{transform:none}.mb{display:block}.u{margin-left:5%}.plans{grid-template-columns:1fr}}
+</style></head>
+<body>
+<aside id="side">
+  <div class="logo"><i>✦</i> Astra IA</div>
+  <button class="nb" id="new">+ Nuevo chat</button><button class="it" id="tk">✅ Mis tareas</button>
+  <div class="sec">Modos</div><div id="modes"></div>
+  <div class="sec">Historial</div><div class="hist" id="hist"></div>
+  <button class="me" id="me"></button>
+</aside>
+<main>
+  <header>
+    <button class="sm mb" id="mb">☰</button><b id="title">Chat</b>
+    <button class="sm pr" id="up">⚡ Planes</button>
+    <button class="sm" id="cfg" title="Ajustes">⚙️</button><button class="sm" id="theme">◐</button>
+  </header>
+  <div id="log"><div class="w" id="w"></div></div>
+  <div class="bar"><div class="bx"><select class="sm" id="dur" title="Duración" style="display:none;color:inherit"><option value="1">⏱ 1 min</option><option value="2">⏱ 2 min</option><option value="3">⏱ 3 min</option><option value="5">⏱ 5 min</option><option value="10">⏱ 10 min</option></select><textarea id="in" rows="1" placeholder="Pregúntale algo a Astra…"></textarea><button class="mc" id="mic" title="Dictar con la voz">🎤</button><button id="send">↑</button></div>
+  <div class="ft" id="ft"></div></div>
+</main>
+
+<div class="ov" id="auth"><div class="md">
+  <h3 id="at">Inicia sesión</h3><p id="as">Accede a tu cuenta de Astra IA</p>
+  <input id="nm" placeholder="Nombre" autocomplete="name">
+  <input id="em" type="email" placeholder="Correo" autocomplete="email">
+  <input id="pw" type="password" placeholder="Contraseña (mín. 6)" autocomplete="current-password">
+  <div class="err" id="er"></div>
+  <button class="go" id="ag">Entrar</button>
+  <button class="lk" id="sw">¿No tienes cuenta? Crear cuenta</button>
+  <button class="lk" id="ac" style="color:var(--mut)">Cerrar</button>
+</div></div>
+
+<div class="ov" id="plans"><div class="md wide">
+  <h3>Elige tu plan</h3><p>Cambia o cancela cuando quieras.</p>
+  <div class="plans" id="pg"></div>
+  <button class="lk" id="pc2" style="color:var(--mut)">Cerrar</button>
+</div></div>
+
+<div class="ov" id="tkm"><div class="md"><h3>✅ Mis tareas</h3><p id="tkp"></p><input id="tki" placeholder="Escribe una tarea o una meta…"><button class="go" id="tka">Añadir tarea</button><div id="tkl"></div><button class="lk" id="tkg">✨ Generar tareas con IA</button><button class="lk" id="tkx" style="color:var(--mut)">Cerrar</button></div></div>
+<div class="ov" id="cfgm"><div class="md"><h3>Ajustes de Astra</h3><p>Instrucciones personalizadas: dime cómo quieres que responda (Standard y Premium).</p><textarea id="cu" maxlength="500" placeholder="Ej: Responde corto, con ejemplos y en tono amigable"></textarea><button class="go" id="cs">Guardar</button><button class="lk" id="ex">Copiar este chat</button><button class="lk" id="cx" style="color:var(--mut)">Cerrar</button></div></div>
+<script>
+window.claude={use:async n=>{
+if(n==="sample"){return async(input,o={})=>{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:input,tier:o.modelTier||"default"})});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{code:"error",message:j.error||"Error"};if(o.onText)o.onText({text:j.text});return{text:j.text}}}
+if(n==="downloads")return{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return{status:"saved"}}};
+if(n==="dictation"){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;const r=new SR();r.lang="es-ES";r.continuous=true;let fc=()=>{},sc=()=>{};r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)fc({text:e.results[i][0].transcript})};r.onstart=()=>sc({state:"listening"});r.onend=()=>sc({state:"idle"});return{start:async()=>r.start(),stop:async()=>r.stop(),onFinal:f=>{fc=f},onState:f=>{sc=f}}}
+return null}};
+
+const MODES={
+ chat:{n:"💬 Chat",pl:0,p:"Eres Astra IA, un asistente amable y útil. Responde en el idioma del usuario.",s:["Explícame algo fácil","Dame ideas para hoy","Ayúdame a decidir"]},
+ write:{n:"✍️ Escribir",pl:0,p:"Eres Astra IA, editor y escritor experto.",s:["Redacta un correo formal","Mejora este texto","Escribe un cuento corto"]},
+ trans:{n:"🌐 Traducir",pl:1,p:"Eres Astra IA, traductor. Traduce lo que el usuario escriba; si no indica idioma, alterna español e inglés.",s:["Traduce al inglés: hola","Traduce al francés","Traduce al español"]},
+ sum:{n:"📄 Resumir",pl:1,p:"Eres Astra IA. Resume textos en puntos claros y breves.",s:["Resume este texto","Dame 3 ideas clave","Hazlo más corto"]},
+ img:{n:"🎨 Imágenes",pl:1,svg:1,p:"Eres Astra IA, artista digital. Crea la imagen pedida como ilustración vectorial SVG. Responde SOLO con un bloque <svg viewBox='0 0 800 450' xmlns='http://www.w3.org/2000/svg'>...</svg> con calidad de ilustración profesional: composición con primer plano, plano medio y fondo, degradados lineales y radiales, luces y sombras suaves (filtros feGaussianBlur y feDropShadow), texturas sutiles con feTurbulence, paleta armónica y mucho detalle, sin scripts ni imágenes externas, y luego una línea corta describiéndola.",s:["Un atardecer en la playa","Un robot amigable","Ciudad futurista de noche"]},
+ vid:{n:"🎬 Video",pl:2,svg:1,dur:" La animación debe durar en total esa cantidad de minutos: crea una secuencia de escenas encadenadas usando el atributo begin en segundos, con ritmo pausado, sin bucle. Mantén el SVG por debajo de 12000 caracteres reutilizando formas con <defs> y <use>.",p:"Eres Astra IA, animador. Crea un video animado como SVG (si no se indica duración, de 6 a 10 segundos en bucle) con animaciones SMIL de calidad cinematográfica (<animate>, <animateTransform>, <animateMotion>) y físicas creíbles: gravedad con calcMode='spline' y keySplines (caída acelerada con ease-in, rebotes que pierden altura en cada golpe, squash y stretch al impactar), inercia y movimiento secundario, péndulos y resortes con amplitud decreciente, partículas que se dispersan, parallax en capas con velocidades distintas, cámara con zoom suave, luces y sombras que acompañan el movimiento y brillos con filtros. Cuida los tiempos: anticipación, acción y reposo. Responde SOLO con un bloque <svg viewBox='0 0 800 450' xmlns='http://www.w3.org/2000/svg'>...</svg> sin scripts ni recursos externos, y luego una línea corta describiendo la escena.",s:["Un cohete despegando","Olas del mar al amanecer","Planetas orbitando"]},
+ script:{n:"📝 Guion de video",pl:1,dur:" El guion debe ajustarse a esa duración, con el tiempo de cada escena.",p:"Eres Astra IA, guionista. Escribe guiones de video con: título, gancho de 5 segundos, escenas numeradas (visual, narración, duración) y cierre con llamada a la acción.",s:["Guion para TikTok de 30 s","Video de YouTube sobre fitness","Anuncio para mi negocio"]},
+ code:{n:"💻 Código",pl:2,p:"Eres Astra IA, programador experto. Da código claro con explicación corta.",s:["Función en Python","Explícame este error","HTML y CSS básico"]}
+};
+const PLANS=[
+ {id:0,n:"Gratis",pr:0,f:["10 mensajes por sesión","Chat, Escribir y Tareas"]},
+ {id:1,n:"Standard",pr:4,f:["100 mensajes por sesión","Chat, Escribir, Traducir, Resumir, Imágenes y Guiones","Respuestas más rápidas"]},
+ {id:2,n:"Premium",pr:25,hot:1,f:["Mensajes ilimitados","Todos los modos: Código y Video animado","Respuestas más profundas","Soporte prioritario"]}
+];
+const LIM=[10,100,Infinity];
+const $=id=>document.getElementById(id);
+let chats=[],cur=null,busy=false,user=null,used=0,signup=false;
+const ST={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("astra:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function accts(){return ST.get("astra_accts")||{}}
+function save(u){const a=accts();a[u.email]=u;ST.set("astra_accts",a);ST.set("astra_session",u.email)}
+function initial(){const e=ST.get("astra_session");if(e){const u=accts()[e];if(u)user=u}}
+function newChat(m){cur={id:Date.now(),mode:m||(cur?cur.mode:"chat"),msgs:[],title:"Nuevo chat"};chats.unshift(cur);render()}
+function btn(txt,cls,fn){const b=document.createElement("button");b.className=cls;b.textContent=txt;b.onclick=fn;return b}
+function plan(){return user?user.plan:0}
+function render(){
+  $("modes").replaceChildren(...Object.entries(MODES).map(([k,v])=>btn(v.n+(v.pl>plan()?" 🔒":""),"it"+(cur.mode===k?" on":""),()=>{
+    if(v.pl>plan()){openPlans();return}
+    cur.msgs.length?newChat(k):(cur.mode=k,render());$("side").classList.remove("open")})));
+  hist();
+  $("title").textContent=MODES[cur.mode].n;$("dur").style.display=MODES[cur.mode].dur?"block":"none";
+  const me=$("me");me.replaceChildren();
+  const av=document.createElement("div");av.className="av";av.textContent=user?user.name[0].toUpperCase():"?";
+  const t=document.createElement("div");t.textContent=user?user.name:"Invitado";
+  const s=document.createElement("small");s.textContent=user?"":"Iniciar sesión";
+  if(user){const b=document.createElement("span");b.className="bd";b.textContent=PLANS[user.plan].n;s.append(b)}
+  t.append(s);me.append(av,t);
+  const left=LIM[plan()]-used;
+  $("ft").textContent=user?(left===Infinity?"Plan Premium · mensajes ilimitados":"Te quedan "+Math.max(left,0)+" mensajes"):"Inicia sesión para chatear con Astra IA";
+  const w=$("w");w.replaceChildren();
+  if(!cur.msgs.length){
+    const h=document.createElement("div");h.className="hero";
+    const h2=document.createElement("h2");h2.textContent=user?"Hola, "+user.name.split(" ")[0]+" ✦":"Bienvenido a Astra IA";
+    const p=document.createElement("p");p.textContent="Modo: "+MODES[cur.mode].n;
+    const c=document.createElement("div");c.className="chips";
+    MODES[cur.mode].s.forEach(x=>c.append(btn(x,"",()=>{$("in").value=x;$("in").focus()})));
+    h.append(h2,p,c);w.append(h);
+  } else cur.msgs.forEach(m=>addMsg(m.role,m.content,m.min));
+}
+function hist(){$("hist").replaceChildren(...chats.map(c=>{const r=document.createElement("div");r.className="rw";r.append(btn(c.title,"it"+(c===cur?" on":""),()=>{cur=c;render();$("side").classList.remove("open")}),btn("✕","it dl",()=>{chats=chats.filter(x=>x!==c);persist();if(cur===c){chats.length?(cur=chats[0],render()):newChat("chat")}else hist()}));return r}))}
+function persist(){if(user)ST.set("astra_chats_"+user.email,chats.filter(c=>c.msgs.length).slice(0,40))}
+function loadChats(){chats=user?(ST.get("astra_chats_"+user.email)||[]):[]}
+let AC=null,recOn=false;
+function music(dest,secs){const ctx=AC||(AC=new (window.AudioContext||window.webkitAudioContext)());ctx.resume();const g=ctx.createGain(),t0=ctx.currentTime;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+2);g.gain.setValueAtTime(.16,t0+Math.max(secs-2,2));g.gain.linearRampToValueAtTime(0,t0+secs);g.connect(ctx.destination);if(dest)g.connect(dest);
+const ch=[[220,277.18,329.63],[174.61,220,261.63],[196,246.94,293.66],[164.81,207.65,246.94]],os=[];
+for(let t=0,i=0;t<secs;t+=6,i++)ch[i%4].forEach(f=>{const o=ctx.createOscillator(),e=ctx.createGain();o.type="sine";o.frequency.value=f;e.gain.setValueAtTime(0,t0+t);e.gain.linearRampToValueAtTime(.5,t0+t+1.5);e.gain.linearRampToValueAtTime(0,t0+t+6.2);o.connect(e);e.connect(g);o.start(t0+t);o.stop(t0+t+6.3);os.push(o)});
+return()=>{os.forEach(o=>{try{o.stop()}catch(e){}});g.disconnect()}}
+function media(d,svg,im,cap,mn){
+const row=document.createElement("div"),msg=document.createElement("small"),secs=mn*60;row.style.cssText="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px";msg.style.color="var(--mut)";
+const src=im.src,fresh=()=>{const n=new Image();n.src=src;n.style.cssText=im.style.cssText;im.replaceWith(n);im=n};
+const sv=async(name,data)=>{try{const dw=await claude.use("downloads");if(!dw){msg.textContent="Descargas no disponibles aquí";return}await dw.save({filename:name,data});msg.textContent="¡Guardado!"}catch(e){msg.textContent=e&&e.code==="declined"?"Cancelado":"No se pudo guardar aquí"}};
+row.append(btn("⬇ SVG","cp",()=>sv("astra.svg",svg)));
+if(!mn)row.append(btn("⬇ PNG","cp",()=>{const c=document.createElement("canvas");c.width=1920;c.height=1080;c.getContext("2d").drawImage(im,0,0,1920,1080);c.toBlob(b=>b?sv("astra.png",b):0,"image/png")}));
+else{let stop=null,tm=null;
+const end=()=>{if(stop)stop();stop=null;clearTimeout(tm);speechSynthesis.cancel();pb.textContent="▶ Con audio"};
+const pb=btn("▶ Con audio","cp",()=>{if(stop){end();return}fresh();stop=music(null,secs);pb.textContent="⏹ Detener";if(cap){const u=new SpeechSynthesisUtterance(cap);u.lang="es-ES";speechSynthesis.speak(u)}tm=setTimeout(end,secs*1000)});
+row.append(pb,btn("⬇ Video con audio (WebM)","cp",()=>{if(recOn||!window.MediaRecorder){msg.textContent=recOn?"Ya hay una grabación en curso":"Tu navegador no puede grabar video";return}
+recOn=true;end();fresh();const c=document.createElement("canvas");c.width=1280;c.height=720;const x=c.getContext("2d");AC=AC||new (window.AudioContext||window.webkitAudioContext)();const dest=AC.createMediaStreamDestination();
+const mt=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";const mr=new MediaRecorder(new MediaStream([...c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]),{mimeType:mt,videoBitsPerSecond:6000000}),ch=[];
+mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};const sm=music(dest,secs),t0=Date.now();
+const iv=setInterval(()=>{x.fillStyle="#000";x.fillRect(0,0,1280,720);x.drawImage(im,0,0,1280,720);msg.textContent="Grabando… "+Math.round((Date.now()-t0)/1000)+" / "+secs+" s (no cierres la pestaña)"},33);
+mr.onstop=async()=>{clearInterval(iv);sm();recOn=false;await sv("astra-video.webm",new Blob(ch,{type:"video/webm"}))};mr.start(1000);setTimeout(()=>mr.stop(),secs*1000)}))}
+row.append(msg);d.append(row)}
+function fill(d,t,mn){d.replaceChildren();const m=t.match(/<svg[\s\S]*<\/svg>/i);if(!m){d.append(document.createTextNode(t));addCopy(d,t);return}
+const svg=m[0].replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+\s*=/gi," data-x=");const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);im.alt="Creación de Astra";im.style.cssText="width:100%;border-radius:12px;display:block";d.append(im);
+const cap=t.replace(m[0],"").replace(/```\w*/g,"").trim();if(cap){const p=document.createElement("div");p.style.marginTop="8px";p.textContent=cap;d.append(p)}media(d,svg,im,cap,mn)}
+function addCopy(d,t){const b=btn("Copiar","cp",()=>{navigator.clipboard.writeText(t).then(()=>{b.textContent="¡Copiado!"},()=>{})});d.append(b)}
+function addMsg(r,t,mn){const d=document.createElement("div");d.className="m "+(r==="user"?"u":"a");if(r==="user"||t==="Pensando…")d.textContent=t;else fill(d,t,mn);$("w").append(d);$("log").scrollTop=1e9;return d}
+async function send(){
+  const t=$("in").value.trim();if(!t||busy)return;
+  if(!user){openAuth(false);return}
+  if(used>=LIM[plan()]){openPlans();return}
+  $("in").value="";$("in").style.height="auto";busy=true;$("send").disabled=true;
+  if(!cur.msgs.length){$("w").replaceChildren();cur.title=t.slice(0,32);hist()}
+  cur.msgs.push({role:"user",content:t});addMsg("user",t);used++;
+  const out=addMsg("assistant","Pensando…");
+  try{
+    const sample=await claude.use("sample");
+    if(!sample){out.textContent="La IA no está disponible en esta vista. Abre Astra IA desde claude.ai.";cur.msgs.pop();used--;busy=false;$("send").disabled=false;return}
+    const input=cur.msgs.map((m,i)=>i===0?{role:"user",content:"Instrucciones: "+MODES[cur.mode].p+(user.custom?" Preferencias del usuario: "+user.custom:"")+(MODES[cur.mode].dur?" Duración pedida: "+$("dur").value+" minuto(s)."+MODES[cur.mode].dur:"")+"\n\nMensaje: "+m.content}:{role:m.role,content:m.content});
+    const r=await sample(input,{cache:false,modelTier:MODES[cur.mode].svg||plan()===2?"complex":"default",onText:({text})=>{out.textContent=MODES[cur.mode].svg?"🎨 Creando… "+text.length+" caracteres":text;$("log").scrollTop=1e9}});
+    const mn=MODES[cur.mode].dur?+$("dur").value:0;fill(out,r.text,mn);cur.msgs.push({role:"assistant",content:r.text,min:mn});
+  }catch(e){out.textContent=e&&e.code==="not_granted"?"Necesitas dar permiso para usar la IA.":"Ocurrió un error. Intenta de nuevo.";cur.msgs.pop();used--}
+  busy=false;$("send").disabled=false;render2();
+}
+function render2(){persist();const l=LIM[plan()]-used;$("ft").textContent=l===Infinity?"Plan Premium · mensajes ilimitados":"Te quedan "+Math.max(l,0)+" mensajes"}
+function openAuth(s){signup=s;$("at").textContent=s?"Crea tu cuenta":"Inicia sesión";$("as").textContent=s?"Empieza gratis con Astra IA":"Accede a tu cuenta de Astra IA";
+  $("nm").style.display=s?"block":"none";$("ag").textContent=s?"Crear cuenta":"Entrar";$("sw").textContent=s?"¿Ya tienes cuenta? Inicia sesión":"¿No tienes cuenta? Crear cuenta";$("er").textContent="";$("auth").classList.add("on")}
+async function doAuth(){
+  const em=$("em").value.trim().toLowerCase(),pw=$("pw").value,nm=$("nm").value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em))return $("er").textContent="Correo no válido";
+  if(pw.length<6)return $("er").textContent="La contraseña debe tener al menos 6 caracteres";
+  const h=await hash(pw),a=accts();
+  if(signup){
+    if(!nm)return $("er").textContent="Escribe tu nombre";
+    if(a[em])return $("er").textContent="Ese correo ya tiene cuenta";
+    user={name:nm,email:em,pw:h,plan:0};save(user);
+  }else{
+    if(!a[em]||a[em].pw!==h)return $("er").textContent="Correo o contraseña incorrectos";
+    user=a[em];ST.set("astra_session",em);
+  }
+  $("auth").classList.remove("on");$("pw").value="";used=0;loadChats();newChat("chat");
+}
+function openPlans(){
+  $("pg").replaceChildren(...PLANS.map(p=>{
+    const d=document.createElement("div");d.className="pl"+(p.hot?" hot":"");
+    const h=document.createElement("h4");h.textContent=p.n;
+    const pc=document.createElement("div");pc.className="pc";pc.textContent="$"+p.pr;const sm=document.createElement("small");sm.textContent=" /mes";pc.append(sm);
+    const ul=document.createElement("ul");p.f.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});
+    const b=btn(plan()===p.id&&user?"Plan actual":"Elegir "+p.n,"",()=>choose(p.id));
+    d.append(h,pc,ul,b);return d}));
+  $("plans").classList.add("on");
+}
+function choose(id){
+  if(!user){$("plans").classList.remove("on");openAuth(true);return}
+  user.plan=id;save(user);used=0;$("plans").classList.remove("on");render();
+}
+$("send").onclick=send;
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("in").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"});
+$("new").onclick=()=>{newChat();$("side").classList.remove("open")};
+$("mb").onclick=()=>$("side").classList.toggle("open");
+$("up").onclick=openPlans;
+$("pc2").onclick=()=>$("plans").classList.remove("on");
+$("ac").onclick=()=>$("auth").classList.remove("on");
+$("sw").onclick=()=>openAuth(!signup);
+$("ag").onclick=doAuth;
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")doAuth()});
+$("me").onclick=()=>{if(!user)openAuth(false);else if(confirm("¿Cerrar sesión?")){user=null;ST.set("astra_session",null);used=0;chats=[];newChat("chat")}};
+$("theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=getComputedStyle(d).colorScheme==="dark"?"light":"dark"};
+function tasks(){return user.tasks||(user.tasks=[])}
+function drawTasks(){$("tkl").replaceChildren(...tasks().map((t,i)=>{const r=document.createElement("div");r.className="tr"+(t.d?" dn":"");const c=document.createElement("input");c.type="checkbox";c.checked=!!t.d;c.style.cssText="width:auto;margin:0";c.onchange=()=>{t.d=c.checked;save(user);drawTasks()};const s=document.createElement("span");s.textContent=t.t;r.append(c,s,btn("✕","",()=>{tasks().splice(i,1);save(user);drawTasks()}));return r}));$("tkp").textContent=tasks().filter(t=>!t.d).length+" pendientes"}
+$("tk").onclick=()=>{if(!user){openAuth(false);return}drawTasks();$("tkm").classList.add("on");$("side").classList.remove("open")};
+$("tkx").onclick=()=>$("tkm").classList.remove("on");
+$("tka").onclick=()=>{const v=$("tki").value.trim();if(!v)return;tasks().push({t:v.slice(0,120),d:0});$("tki").value="";save(user);drawTasks()};
+$("tkg").onclick=async()=>{const v=$("tki").value.trim();if(!v){$("tkp").textContent="Escribe una meta arriba y vuelve a tocar";return}if(used>=LIM[plan()]){$("tkm").classList.remove("on");openPlans();return}$("tkg").textContent="Pensando…";try{const s=await claude.use("sample");const r=await s("Divide esta meta en 5 tareas concretas y cortas, una por línea, sin numeración ni viñetas ni texto extra. Meta: "+v,{cache:false});used++;r.text.split(/\r?\n/).map(x=>x.replace(/^[\s\-*\d.)]+/,"").trim()).filter(Boolean).slice(0,8).forEach(x=>tasks().push({t:x.slice(0,120),d:0}));$("tki").value="";save(user)}catch(e){}$("tkg").textContent="✨ Generar tareas con IA";drawTasks();render2()};
+let dic=null,lis=false;
+claude.use("dictation").then(d=>{dic=d;if(!d){$("mic").style.display="none";return}d.onFinal(({text})=>{const i=$("in");i.value+=(i.value?" ":"")+text});d.onState(({state})=>{lis=state==="listening";$("mic").classList.toggle("on",lis)})}).catch(()=>{$("mic").style.display="none"});
+$("mic").onclick=()=>{if(!dic)return;if(lis)dic.stop();else dic.start().catch(()=>{})};
+$("cfg").onclick=()=>{if(!user){openAuth(false);return}if(plan()<1){openPlans();return}$("cu").value=user.custom||"";$("cfgm").classList.add("on")};
+$("cs").onclick=()=>{user.custom=$("cu").value.slice(0,500);save(user);$("cfgm").classList.remove("on")};
+$("cx").onclick=()=>$("cfgm").classList.remove("on");
+$("ex").onclick=()=>{const t=cur.msgs.map(m=>(m.role==="user"?"Tú: ":"Astra: ")+m.content).join("\n\n");navigator.clipboard.writeText(t).then(()=>{$("ex").textContent="¡Copiado!"},()=>{})};
+initial();loadChats();newChat("chat");
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
